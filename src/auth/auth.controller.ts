@@ -4,11 +4,13 @@ import {
   HttpCode,
   Post,
   UnauthorizedException,
+  UseInterceptors,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import authGenerateAccessToken from './utils/generateAccessToken';
 import env from 'src/env';
+import { AuthInterceptor } from './auth.interceptor';
 
 @Controller('auth')
 export class AuthController {
@@ -29,4 +31,9 @@ export class AuthController {
       accessToken,
     };
   }
+
+  @UseInterceptors(AuthInterceptor)
+  @HttpCode(204)
+  @Post('verify')
+  verify() {}
 }
