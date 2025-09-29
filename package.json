@@ -78,6 +78,7 @@
     "testEnvironment": "node"
   },
   "lint-staged": {
-    "*.{js,md,ts}": "eslint --cache --fix"
+    "*.js": "eslint --cache --fix",
+    "*.{js,ts,json,md}": "prettier --write"
   }
 }

@@ -1,10 +1,10 @@
 import request from 'supertest';
-// import { EnvService } from '../src/env/env.service';
 import { describe, expect, test } from 'vitest';
 import e2eInitNestApp from './utils/initNestApp';
 import { faker } from '@faker-js/faker';
 import env from 'src/env';
 
+// env
 const { username, password } = env();
 
 /**
@@ -16,7 +16,6 @@ describe('POST /auth/login', () => {
    */
   test('happy path', async () => {
     const app = await e2eInitNestApp();
-    // const { username, password } = app.get(EnvService);
     const response = await request(app.getHttpServer())
       .post('/auth/login')
       .send({
@@ -28,7 +27,7 @@ describe('POST /auth/login', () => {
     expect(accessToken).toBeDefined();
     // make a control request to a restricted endpoint
     const controlResponse = await request(app.getHttpServer())
-      .get('/project')
+      .get('/restricted')
       .set('Authorization', `Bearer ${accessToken}`);
     expect(controlResponse.statusCode).toBe(200);
   });
@@ -38,7 +37,6 @@ describe('POST /auth/login', () => {
    */
   test('incorrect username', async () => {
     const app = await e2eInitNestApp();
-    // const { password } = app.get(EnvService);
     const incorrectUsername = `incorrect-username-${faker.string.alphanumeric(5)}`;
     const response = await request(app.getHttpServer())
       .post('/auth/login')
@@ -54,7 +52,6 @@ describe('POST /auth/login', () => {
    */
   test('incorrect password', async () => {
     const app = await e2eInitNestApp();
-    // const { username } = app.get(EnvService);
     const incorrectPassword = `IncorrectPassword123#${faker.string.sample(4)}`;
     const response = await request(app.getHttpServer())
       .post('/auth/login')
