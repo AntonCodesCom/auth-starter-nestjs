@@ -7,7 +7,7 @@ export class RestrictedController {
   @Get('/')
   index() {
     return {
-      message: `Only authenticated users should be able to see this message. Server datetime: ${new Date().toString()}`,
+      message: `Only authenticated users should be able to see this message.\nServer datetime: ${new Date().toString()}`,
     };
   }
 }
