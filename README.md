@@ -1,7 +1,5 @@
 # Auth Starter NestJS
 
-## Description
-
 A starting app for auth-protected solutions.
 
 This is the server-side application built with NestJS.
@@ -42,3 +40,9 @@ npm run e2e
         npm update --save
 
 2.  Run tests to make sure nothing is broken.
+
+## Author
+
+Anton "AntonCodes" Bahurinsky
+
+[antoncodes.com](https://antoncodes.com)
