@@ -28,9 +28,11 @@ export default function env() {
     }
     jwtSecret = '__INSECURE__jwt_secret_dev';
   }
+  const port = process.env.PORT ?? 3000;
   return {
     username,
     password,
     jwtSecret,
+    port,
   };
 }
