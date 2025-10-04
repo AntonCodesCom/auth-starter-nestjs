@@ -1,3 +1,5 @@
+import { envdef, EnvDefItem } from 'envdef';
+
 /**
  * env mode
  */
@@ -8,31 +10,33 @@ function mode() {
   };
 }
 
+// env defs
+const defs = [
+  {
+    name: 'AUTH_USERNAME',
+  },
+  {
+    name: 'AUTH_PASSWORD',
+  },
+  {
+    name: 'JWT_SECRET',
+    nonProdDefault: '__INSECURE__jwt_secret_dev',
+  },
+  {
+    name: 'PORT',
+    default: '3000',
+  },
+] as const satisfies EnvDefItem[];
+
 /**
  * env
  */
 export default function env() {
-  const username = process.env.AUTH_USERNAME;
-  if (!username) {
-    throw new Error('AUTH_USERNAME environment variable is missing.');
-  }
-  const password = process.env.AUTH_PASSWORD;
-  if (!password) {
-    throw new Error('AUTH_PASSWORD environment variable is missing.');
-  }
-  const { isProd } = mode();
-  let jwtSecret = process.env.JWT_SECRET;
-  if (!jwtSecret) {
-    if (isProd) {
-      throw new Error('JWT_SECRET environment variable is missing.');
-    }
-    jwtSecret = '__INSECURE__jwt_secret_dev';
-  }
-  const port = process.env.PORT ?? 3000;
+  const { AUTH_PASSWORD, AUTH_USERNAME, JWT_SECRET, PORT } = envdef(defs);
   return {
-    username,
-    password,
-    jwtSecret,
-    port,
+    username: AUTH_USERNAME,
+    password: AUTH_PASSWORD,
+    jwtSecret: JWT_SECRET,
+    port: PORT,
   };
 }
