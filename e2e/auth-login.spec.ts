@@ -5,7 +5,7 @@ import { faker } from '@faker-js/faker';
 import env from 'src/env';
 
 // env
-const { username, password } = env();
+const { AUTH_USERNAME: username, AUTH_PASSWORD: password } = env();
 
 /**
  * e2e suite

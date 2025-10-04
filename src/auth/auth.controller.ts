@@ -19,11 +19,11 @@ export class AuthController {
   @HttpCode(200)
   @Post('login')
   login(@Body() loginDto: LoginDto) {
-    const { username, password, jwtSecret } = env();
-    if (loginDto.username !== username) {
+    const { AUTH_USERNAME, AUTH_PASSWORD, jwtSecret } = env();
+    if (loginDto.username !== AUTH_USERNAME) {
       throw new UnauthorizedException();
     }
-    if (loginDto.password !== password) {
+    if (loginDto.password !== AUTH_PASSWORD) {
       throw new UnauthorizedException();
     }
     const accessToken = authGenerateAccessToken(jwtSecret);
@@ -35,5 +35,7 @@ export class AuthController {
   @UseInterceptors(AuthInterceptor)
   @HttpCode(204)
   @Post('verify')
-  verify() {}
+  verify() {
+    // must be empty
+  }
 }

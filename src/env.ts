@@ -30,12 +30,15 @@ const defs = [
 
 /**
  * env
+ *
+ * must be implemented as a function containing the `envdef` parser because
+ * we must wait when `ConfigModule` initializes (with its `dotenv`)
  */
 export default function env() {
   const { AUTH_PASSWORD, AUTH_USERNAME, JWT_SECRET, PORT } = envdef(defs);
   return {
-    username: AUTH_USERNAME,
-    password: AUTH_PASSWORD,
+    AUTH_USERNAME,
+    AUTH_PASSWORD,
     jwtSecret: JWT_SECRET,
     PORT,
   };
