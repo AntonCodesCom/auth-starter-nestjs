@@ -39,7 +39,7 @@ export default function env() {
   return {
     AUTH_USERNAME,
     AUTH_PASSWORD,
-    jwtSecret: JWT_SECRET,
+    JWT_SECRET,
     PORT,
   };
 }

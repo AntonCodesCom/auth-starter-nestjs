@@ -8,8 +8,8 @@ import env from 'src/env';
 describe('POST /auth/verify', () => {
   test('valid access token', async () => {
     const app = await e2eInitNestApp();
-    const { jwtSecret } = env();
-    const accessToken = authGenerateAccessToken(jwtSecret);
+    const { JWT_SECRET } = env();
+    const accessToken = authGenerateAccessToken(JWT_SECRET);
     return await request(app.getHttpServer())
       .post('/auth/verify')
       .set('Authorization', `Bearer ${accessToken}`)

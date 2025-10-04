@@ -19,14 +19,14 @@ export class AuthController {
   @HttpCode(200)
   @Post('login')
   login(@Body() loginDto: LoginDto) {
-    const { AUTH_USERNAME, AUTH_PASSWORD, jwtSecret } = env();
+    const { AUTH_USERNAME, AUTH_PASSWORD, JWT_SECRET } = env();
     if (loginDto.username !== AUTH_USERNAME) {
       throw new UnauthorizedException();
     }
     if (loginDto.password !== AUTH_PASSWORD) {
       throw new UnauthorizedException();
     }
-    const accessToken = authGenerateAccessToken(jwtSecret);
+    const accessToken = authGenerateAccessToken(JWT_SECRET);
     return {
       accessToken,
     };

@@ -18,8 +18,8 @@ describe('Restricted', () => {
      */
     test('happy path', async () => {
       const app = await e2eInitNestApp();
-      const { jwtSecret } = env();
-      const accessToken = authGenerateAccessToken(jwtSecret);
+      const { JWT_SECRET } = env();
+      const accessToken = authGenerateAccessToken(JWT_SECRET);
       return request(app.getHttpServer())
         .get('/restricted')
         .set('Authorization', `Bearer ${accessToken}`)

@@ -29,8 +29,8 @@ export class AuthInterceptor implements NestInterceptor {
     }
     const accessToken = authParts[1];
     try {
-      const { jwtSecret } = env();
-      const decoded = verify(accessToken, jwtSecret);
+      const { JWT_SECRET } = env();
+      const decoded = verify(accessToken, JWT_SECRET);
       // req.userId = decoded.sub as string;
       return next.handle();
     } catch (err) {
