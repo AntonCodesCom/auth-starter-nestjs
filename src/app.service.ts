@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import appConfig from './config';
+
+const { appName } = appConfig;
 
 @Injectable()
 export class AppService {
@@ -12,6 +15,6 @@ export class AppService {
   }
 
   async getHello(): Promise<string> {
-    return `Auth Starter backend API server v${await this.getCurrentVersion()}`;
+    return `${appName} backend API server v${await this.getCurrentVersion()}`;
   }
 }
